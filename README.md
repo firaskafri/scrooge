@@ -45,6 +45,7 @@ Ask your agent to use Scrooge for a decision, or ask what your future self would
 - **Memory first.** Scrooge uses your AI's existing memory and conversation context before asking anything. It asks at most three questions, and only for missing information.
 - **Two-branch Future Self.** After looking at the past and present, your future self describes two plausible outcomes: staying on your current path, and making the call. It then gives a recommendation, something to drop today, and a next step. This is a perspective exercise, not a prediction.
 - **Optional local memory.** Only when you ask it to save, Scrooge writes your values and recurring patterns to `~/.scrooge/profile.md` and appends decisions to `~/.scrooge/decisions.md`. These files are kept outside the skill folder.
+- **Daily check-in routine.** After your first pass, Scrooge offers a daily 2-minute check-in on the one choice you're avoiding, wired into your AI's scheduler if it supports one. It's optional, and if your AI can't schedule tasks, Scrooge gives you a reminder you can save instead.
 - **Talk-back mode.** Push back on the verdict and your future self responds. It changes its recommendation when you bring up a new fact or constraint.
 
 ## Website files
