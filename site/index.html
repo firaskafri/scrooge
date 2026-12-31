@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ask your future self before you decide. Scrooge is a Future-Self Decision Kit that uses what your AI already knows about you, then gives one clear next step.">
+<link rel="canonical" href="https://scrooge.marji.ventures/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Scrooge">
+<meta property="og:url" content="https://scrooge.marji.ventures/">
+<meta property="og:title" content="Scrooge: ask your future self before you decide">
+<meta property="og:description" content="A Future-Self Decision Kit. It uses what your AI already knows about you and gives one clear next step. Works with ChatGPT, Claude, Cursor, Codex, and Grok Bot.">
+<meta property="og:image" content="https://scrooge.marji.ventures/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Scrooge, the Future-Self Decision Kit by Raed Marji.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Scrooge: ask your future self before you decide">
+<meta name="twitter:description" content="A Future-Self Decision Kit. It uses what your AI already knows about you and gives one clear next step.">
+<meta name="twitter:image" content="https://scrooge.marji.ventures/og.png">
+<meta name="twitter:image:alt" content="Scrooge, the Future-Self Decision Kit by Raed Marji.">
+<meta name="theme-color" content="#faf8f4">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<title>Scrooge: ask your future self before you decide</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#fafafa;color:#262626;font:15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+h1,h2,h3,p,blockquote,dl,dd{margin:0}
+svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+header{height:76px;display:flex;align-items:center;justify-content:center}
+nav{display:flex;align-items:center;gap:18px;background:#e8e8e8cc;border-radius:8px;padding:5px 6px 5px 10px;font-size:12px;color:#555}
+.brand{display:flex;align-items:center;gap:7px;font-weight:600;color:#262626;font-size:14px}
+.mini{width:18px;height:18px;display:grid;place-items:center;background:#252525;border-radius:4px;color:#f4c77d}
+.mini svg{width:12px;height:12px;stroke-width:2}
+nav .nav-kit{background:#202020;color:#fff;border-radius:5px;padding:4px 10px}
+main{max-width:1280px;padding:24px 48px 38px;margin:auto}
+.back{display:inline-flex;align-items:center;gap:6px;background:#ececec;border-radius:5px;padding:4px 9px;font-size:12px;color:#444;margin-bottom:25px}
+.back svg{width:13px;height:13px}
+.title{display:flex;align-items:center;justify-content:space-between}
+.identity{display:flex;align-items:center;gap:17px}
+.appicon{width:64px;height:64px;border-radius:14px;background:#292724;border:1px solid #171717;display:grid;place-items:center;box-shadow:inset 0 1px 0 #ffffff20;flex:none}
+.appicon svg{width:39px;height:39px;stroke:#f1c77e;stroke-width:1.5}
+h1{font-size:32px;line-height:1.15;font-weight:500;letter-spacing:-.025em;display:flex;align-items:center;gap:12px}
+.kitlabel{font:12px/1 "JetBrains Mono",monospace;letter-spacing:0;color:#666;background:#eeeeec;padding:6px 8px;border-radius:5px}
+.by{display:flex;align-items:center;gap:6px;font-size:13px;color:#555;margin-top:7px}
+.primary{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:#4494e5;color:white;border:1px solid #3c8bdc;border-radius:6px;padding:0 17px;height:38px;font-size:14px;font-weight:500;box-shadow:0 1px 2px #0000000d;white-space:nowrap}
+.primary:hover{background:#3687da}
+.desc{font-size:16px;margin:23px 0 27px;color:#333}
+.visuals{display:grid;grid-template-columns:1.18fr .82fr;gap:20px}
+.preview{background:#ededeb;border-radius:10px;padding:24px 24px 0;overflow:hidden;position:relative}
+.preview-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
+.preview-title h2{font-size:15px;font-weight:500;letter-spacing:0}
+.preview-title span{font-size:11px;color:#696969}
+.chat{background:#fff;border:1px solid #e1e1df;border-bottom:0;border-radius:8px 8px 0 0;padding:19px 21px 16px;box-shadow:0 2px 5px #00000004}
+.userq{font-size:13px;line-height:1.5;background:#f4f4f2;border-radius:7px;padding:10px 12px;margin-bottom:15px}
+.who{font:11px/1.3 "JetBrains Mono",monospace;color:#767676;margin-bottom:5px}
+.chat blockquote{font:18px/1.48 Georgia,serif;color:#302e29;letter-spacing:-.008em}
+.verdict{display:flex;gap:10px;align-items:center;border-top:1px solid #eee;margin-top:15px;padding-top:12px;font-size:12px}
+.tag{display:inline-flex;align-items:center;border-radius:4px;padding:3px 7px;font-size:11px;line-height:1.3;white-space:nowrap}
+.blue{background:#dcecfb;color:#286ba9}
+.amber{background:#f8e9cc;color:#805b17}
+.green{background:#dcefe2;color:#326e47}
+.gray{background:#ededed;color:#555}
+.get{border:1px solid #e6e6e4;background:#fff;border-radius:10px;padding:24px;display:flex;flex-direction:column}
+.get-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.get h2{font-size:17px;font-weight:500}
+.get .sub{font-size:13px;color:#666;margin-top:5px}
+.prompt{background:#f7f7f5;border:1px solid #ececea;border-radius:7px;padding:13px 14px;margin:17px 0 15px;font:12px/1.65 "JetBrains Mono",monospace;color:#444;overflow-wrap:anywhere;letter-spacing:-.025em}
+.get .primary{width:100%;height:40px}
+.links{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:auto;padding-top:15px;font-size:12px;color:#666}
+.links a{display:inline-flex;align-items:center;gap:5px;text-decoration:underline;text-decoration-color:#ccc;text-underline-offset:3px}
+.links svg{width:13px;height:13px}
+.content{display:grid;grid-template-columns:1fr 310px;gap:36px;margin-top:35px}
+h2.section{font-size:15px;font-weight:500;margin-bottom:13px;letter-spacing:-.01em}
+.content section+section{margin-top:30px}
+aside>section+section{margin-top:27px}
+.list{border:1px solid #e9e9e7;background:#fff;border-radius:8px;overflow:hidden}
+.row{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:13px 15px;min-height:62px;font-size:13px}
+.row+.row{border-top:1px solid #eeeeec}
+.row strong{display:block;font-size:13px;font-weight:500;margin-bottom:3px}
+.row p{font:12px/1.45 "JetBrains Mono",monospace;color:#666;letter-spacing:-.035em}
+.row .type{font:11px "JetBrains Mono",monospace;color:#737373;white-space:nowrap}
+.guide{font-size:13px;line-height:1.7;color:#555;max-width:790px}
+.details{background:#fff;border:1px solid #e9e9e7;border-radius:8px;overflow:hidden}
+.details div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;font-size:12px;min-height:43px}
+.details div+div{border-top:1px solid #eeeeec}
+dt{color:#666}dd{font-weight:450;text-align:right}
+.cap{display:flex;gap:10px;align-items:center;font-size:12px;color:#555;min-height:47px;padding:9px 14px}
+.cap+.cap{border-top:1px solid #eeeeec}
+.cap .tag{width:65px;justify-content:center;flex:none}
+.optional{font-size:12px;line-height:1.65;color:#666;background:#f2f2ef;border-radius:8px;padding:15px}
+.optional strong{display:block;color:#333;font-size:13px;font-weight:500;margin-bottom:5px}
+footer{display:flex;justify-content:space-between;border-top:1px solid #e8e8e6;margin-top:33px;padding-top:18px;font-size:11px;color:#777}
+dialog{border:1px solid #e5e5e5;border-radius:12px;padding:25px;width:740px;max-width:calc(100% - 40px);box-shadow:0 24px 80px #0003;color:#262626;background:#fff}
+dialog::backdrop{background:#0007}
+.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.modal-title{display:flex;align-items:center;gap:13px}
+.modal-title .appicon{width:46px;height:46px;border-radius:11px}
+.modal-title .appicon svg{width:28px;height:28px}
+.modal-title h2{font-size:23px;font-weight:500}
+.modal-desc{font-size:14px;color:#555;margin:17px 0 20px}
+.modal-left{display:flex;flex-direction:column}
+.modal .prompt{font-size:11px;line-height:1.6;margin:0 0 17px}
+.modal-left .primary{width:100%;margin-top:auto}
+.modal-help{font-size:12px;color:#666;margin-top:10px}
+.modal-right{background:#efefed;border:1px solid #e4e4e1;border-radius:8px;padding:17px;display:flex;flex-direction:column;justify-content:center;gap:11px}
+.step{background:#fff;border:1px solid #e5e5e2;border-radius:7px;padding:14px}
+.step strong{display:block;font-size:13px;font-weight:500;margin-bottom:4px}
+.step p{font-size:12px;color:#666;line-height:1.5}
+.close{position:absolute;right:12px;top:10px;border:0;background:transparent;color:#666;font-size:23px;line-height:1;padding:3px 5px}
+:focus-visible{outline:2px solid #4494e5;outline-offset:3px}
+
+body{background:#faf8f4;color:#182d35}
+nav{background:#eee9df;color:#4c5b5d;border:1px solid #e5dfd3}
+.brand{color:#182d35;gap:7px}
+.kits{font-weight:400;color:#5b6564;margin-left:-3px}
+.mini,.appicon{background:#182d35;border-color:#182d35}
+.mini{color:#f1c77e}
+nav .nav-kit{background:#182d35;color:#faf8f4}
+.back{background:#eee9df;color:#182d35}
+h1,h2,h3{color:#182d35}
+.kitlabel{background:#f1e7dc;color:#82442f}
+.by,.desc,.get .sub{color:#45565a}
+.desc{color:#182d35}
+.primary{background:#c94424;border-color:#c94424;border-bottom:2px solid #a9361b;color:#fffdf8}
+.primary:hover{background:#b0381b;border-color:#b0381b}
+.preview{background:#efe5d7}
+.preview-title{align-items:center}
+.preview-title span{color:#5b5b52}
+.chat{background:#fffdf8;border-color:#e4d9c9;padding:19px 20px 17px}
+.userq{background:#f6f1e8;color:#182d35;margin-bottom:15px}
+.branches{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.branch{border-top:2px solid #d6cdbf;padding-top:12px}
+.branch.earned{border-top-color:#c94424}
+.branch h3{font:400 19px/1.2 Georgia,serif;margin-bottom:9px}
+.branch p{font-size:13px;line-height:1.6;color:#34494e}
+.get{background:#fffdf8;border-color:#e5ded2}
+.kit-free{font-size:12px;color:#56615e}
+.prompt{background:#f6f2ea;border-color:#e9e2d6;color:#34494e}
+.get .primary{flex:none}
+.secondary-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}
+.secondary{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:38px;padding:0 10px;border:1px solid #d8d1c4;border-radius:6px;background:#fffdf8;color:#182d35;font-size:12px;font-weight:500;white-space:nowrap}
+.secondary:hover{background:#f3ede3;border-color:#bdb3a3}
+.secondary svg{width:14px;height:14px}
+.web-note{font-size:11.5px;line-height:1.5;color:#596663;text-align:center;margin-top:auto;padding-top:13px}
+.verdict{border-top-color:#e9e2d6;color:#182d35}
+.verdict strong{font-weight:600}
+.tag.green{background:#e3e9dc;color:#36563c}
+.tag.blue{background:#f3e3d8;color:#a33d23}
+.tag.gray{background:#ece8df;color:#4c5b5d}
+.list,.details{background:#fffdf8;border-color:#e5ded2}
+.row+.row,.details div+div,.cap+.cap{border-top-color:#ece6dc}
+.row{min-height:57px;padding:11px 15px}
+.row strong{color:#182d35}
+.row p{font:12.5px/1.5 Inter,system-ui,sans-serif;color:#53615f;letter-spacing:0}
+.row .type{color:#8b7565;font-size:11px}
+code{font-family:"JetBrains Mono",monospace;font-size:.92em;letter-spacing:-.025em}
+.guide,dt{color:#53615f}
+.optional{background:#f1ebe1;color:#4c5b5d;font-size:12px;line-height:1.65;padding:15px;border-radius:8px}
+.optional p+p{margin-top:8px}
+.cap{color:#45565a}
+footer{border-top-color:#e3dccf;color:#626a65}
+dialog{background:#fffdf8;border-color:#e5ded2;color:#182d35;width:620px;padding:28px 30px 25px}
+dialog::backdrop{background:rgba(24,45,53,.58)}
+.modal-title .appicon{border-radius:12px}
+.modal-desc{color:#45565a;margin:19px 0 15px}
+dialog .prompt{margin:0 0 17px}
+dialog .secondary-actions{margin-top:10px}
+dialog .web-note{padding-top:15px}
+.close{color:#45565a;right:14px;top:14px}
+:focus-visible{outline-color:#c94424}
+
+dialog > .primary{width:100%;display:flex}
+.preview{display:flex;flex-direction:column}
+.preview .chat{flex:1}
+.branches{flex:1}
+
+html{scroll-behavior:smooth}
+img{max-width:100%}
+.memory-note{margin:-12px 0 26px;font-size:15px;line-height:1.55;color:#182d35;background:#f3e3d8;border:1px solid #ead3c4;border-radius:8px;padding:12px 14px;max-width:820px}
+.memory-note strong{font-weight:650}
+.web-note a{text-decoration:underline;text-underline-offset:3px;color:#182d35}
+.prompt{overflow-wrap:anywhere}
+@media (max-width:900px){
+  header{height:64px;padding:0 12px}
+  nav{gap:12px;max-width:100%}
+  main{padding:16px 20px 32px}
+  .title{align-items:flex-start;gap:14px}
+  h1{font-size:28px;flex-wrap:wrap}
+  .visuals,.content{grid-template-columns:1fr}
+  .branches{grid-template-columns:1fr}
+  .preview{padding:18px 16px 0}
+  .get{padding:18px}
+  .content{gap:28px}
+}
+@media (max-width:640px){
+  nav a:not(.brand):not(.nav-kit){display:none}
+  .title{flex-direction:column;align-items:stretch}
+  .title > .primary{align-self:flex-start}
+  .identity{align-items:flex-start}
+  .appicon{width:52px;height:52px;border-radius:12px}
+  .appicon svg{width:32px;height:32px}
+  h1{font-size:26px}
+  .kitlabel{font-size:11px}
+  .secondary-actions{grid-template-columns:1fr}
+  .secondary,.primary{min-height:42px}
+  dialog{width:calc(100% - 24px);max-width:calc(100% - 24px);padding:22px 16px 18px;margin:auto}
+  .modal-title h2{font-size:22px}
+  .verdict{flex-wrap:wrap}
+  .row{align-items:flex-start}
+  footer{flex-direction:column;gap:6px}
+}
+@media (max-width:360px){
+  main{padding:14px 14px 28px}
+  h1{font-size:24px}
+  .brand{font-size:13px}
+}
+
+
+.art{margin:0 0 28px}
+.art img{display:block;width:100%;height:auto;border-radius:10px}
+.art figcaption{margin-top:10px;font:italic 15px/1.4 Georgia,serif;color:#4c5b5d;text-align:center}
+</style>
+</head>
+<body>
+<header>
+<nav aria-label="Main">
+<a href="#" class="brand"><span class="mini"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Marji Ventures <span class="kits">Kits</span></a>
+<a href="#jobs">What's included</a><a href="#example">Example</a><a class="nav-kit" href="#install" data-open>Install</a>
+</nav>
+</header>
+<main>
+<a class="back" href="https://marji.ventures"><svg viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg>More tools</a>
+<div class="title">
+<div class="identity">
+<div class="appicon"><svg viewBox="0 0 32 32"><circle cx="16" cy="18" r="11"/><path d="M16 11v7l4.5 3M13 3h6m-3 0v4m8 3 2-2"/><path d="M8 18h1m14 0h1M16 26v-1" /></svg></div>
+<div><h1>Scrooge <span class="kitlabel">Future-Self Decision Kit</span></h1><div class="by">by Raed Marji</div></div>
+</div>
+<a class="primary" href="#install" data-open><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 16v5h14v-5"/></svg>Install</a>
+</div>
+<p class="desc">Ask your future self before you decide. Scrooge looks back at your choices from ten years ahead and gives you one clear next step.</p>
+<p class="memory-note"><strong>Uses what your AI already knows about you.</strong> It works with ChatGPT, Claude, Cursor, Codex, and Grok Bot memory, and skips a long intake.</p>
+
+
+<figure class="art">
+<picture>
+<source srcset="/hero.webp" type="image/webp">
+<img src="/hero.png" width="1280" height="720" alt="A person holding a lantern stands where the road splits. One path is in shadow. On the lit path, their future self waits.">
+</picture>
+<figcaption>Two paths. One conversation with the person you become.</figcaption>
+</figure>
+<div class="visuals" id="example">
+<div class="preview">
+<div class="preview-title"><h2>An example conversation</h2><span>Your future self, 10 years from now</span></div>
+<div class="chat">
+<p class="userq">A company offered me 30% more. My business has six months of runway. Should I take it?</p>
+<div class="branches">
+<div class="branch default">
+<h3>Default path</h3>
+<p>I kept putting off sales calls and checking job ads. Five months later, my savings were shrinking, and I took the first offer that came along. I still wondered what would have happened if I'd really tried.</p>
+</div>
+<div class="branch earned">
+<h3>Earned path</h3>
+<p>I made the sales calls I'd been avoiding and set a deadline. Two clients renewed. Reliable income and control of my week mattered. The title on that offer was noise.</p>
+</div>
+</div>
+<div class="verdict"><span class="tag green">The call</span><span><strong>Give the business ninety days.</strong> Take a job if you miss your revenue target.</span></div>
+</div>
+</div>
+<div class="get" id="install">
+<div class="get-head"><h2>Install Scrooge</h2><span class="kit-free">Free, one file</span></div>
+<p class="sub">Copy this prompt and paste it into your AI agent.</p>
+<div class="prompt prompt-text">Install Scrooge from https://scrooge.marji.ventures/SKILL.md as scrooge/SKILL.md in your skills folder, then start it and ask what decision I'm making.</div>
+<button type="button" class="primary copy" data-copy="prompt"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy install prompt</span></button>
+<div class="secondary-actions">
+<a class="secondary" href="/SKILL.md" download="SKILL.md"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 16v5h14v-5"/></svg>Download SKILL.md</a>
+<button type="button" class="secondary" data-copy="raw"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy raw skill</span></button>
+</div>
+<p class="web-note">Copy raw skill to paste into ChatGPT or Claude on the web. <a href="/SKILL.md">Read the skill</a></p>
+</div>
+</div>
+<div class="content">
+<div>
+<section id="jobs">
+<h2 class="section">What's included</h2>
+
+<div class="list">
+<div class="row"><div><strong>Uses what your AI already knows about you</strong><p>Starts from memory your agent already has: goals, regrets, values, and real constraints. It asks only if the decision or a key fact is missing.</p></div><span class="type">00</span></div>
+<div class="row"><div><strong>Past pattern</strong><p>Spot the habit that keeps bringing you back to the same decision.</p></div><span class="type">01</span></div>
+<div class="row"><div><strong>Present avoidance</strong><p>Name what you're putting off and what waiting is costing you.</p></div><span class="type">02</span></div>
+<div class="row"><div><strong>Two-branch Future Self</strong><p>See where your current course leads, and what changes if you make the call.</p></div><span class="type">03</span></div>
+<div class="row"><div><strong>Talk-back sparring</strong><p>Push back on the verdict. Your future self argues back instead of agreeing to be polite.</p></div><span class="type">04</span></div>
+<div class="row"><div><strong>Optional <code>~/.scrooge/</code> memory</strong><p>Save your values and past decisions locally, only when you ask.</p></div><span class="type">05</span></div>
+</div>
+</section>
+<section>
+<h2 class="section">How it works</h2>
+<p class="guide">Scrooge borrows its premise from <i>A Christmas Carol</i>: look at your life from the future while you can still change it. It starts from what your AI already knows about you, including ChatGPT, Claude, Cursor, Codex, and Grok Bot memory, and skips a long intake. It asks at most three questions, and only when the decision or a key fact is missing. You get one recommendation, one thing to drop, and one action for the next 24 hours. The default view is ten years ahead; you can also choose one, five, or twenty.</p>
+</section>
+<section>
+<h2 class="section">If you push back</h2>
+<div class="list">
+<div class="row"><div><strong>You</strong><p>"I'll take the offer and come back to my business next year."</p></div></div>
+<div class="row"><div><strong>Your future self</strong><p>"You told me the same thing the last time you took a safe job. Give the business ninety days. If your savings drop below three months, that's a real reason to reconsider."</p></div></div>
+</div>
+</section>
+</div>
+<aside>
+<section>
+<h2 class="section">Details</h2>
+<dl class="details">
+<div><dt>Made by</dt><dd>Raed Marji</dd></div>
+<div><dt>Installs</dt><dd>1 skill · SKILL.md</dd></div>
+<div><dt>Works with</dt><dd>ChatGPT, Claude, Cursor,<br>Codex, and Grok Bot</dd></div>
+<div><dt>Account</dt><dd>Not required</dd></div>
+</dl>
+</section>
+<section>
+<h2 class="section">What it does</h2>
+<div class="list">
+<div class="cap"><span class="tag blue">Reads</span>Your decision and relevant context</div>
+<div class="cap"><span class="tag green">Advises</span>Recommends a clear next step</div>
+<div class="cap"><span class="tag gray">Saves</span>Notes only when you ask it to</div>
+</div>
+</section>
+<section>
+<h2 class="section">Your future-self profile</h2>
+<div class="optional"><p><code>profile.md</code> holds your values, your ten-year goals, and recurring patterns.</p><p><code>decisions.md</code> records past decisions and verdicts.</p><p>Both stay in <code>~/.scrooge/</code>, separate from the skill, and are saved only when you ask.</p></div>
+</section>
+</aside>
+</div>
+<footer><span>Scrooge by Raed Marji</span><span>One prompt to install. One decision at a time.</span></footer>
+</main>
+
+
+<dialog class="modal" id="modal" aria-labelledby="modal-title">
+<button class="close" aria-label="Close" type="button">×</button>
+<div class="modal-top">
+<div class="modal-title">
+<div class="appicon"><svg viewBox="0 0 32 32"><circle cx="16" cy="18" r="11"/><path d="M16 11v7l4.5 3M13 3h6m-3 0v4m8 3 2-2"/><path d="M8 18h1m14 0h1M16 26v-1" /></svg></div>
+<div><h2 id="modal-title">Install Scrooge</h2><div class="by">Future-Self Decision Kit</div></div>
+</div>
+</div>
+<p class="modal-desc">Send this prompt to your agent. It installs one file and starts your first conversation.</p>
+<div class="prompt prompt-text">Install Scrooge from https://scrooge.marji.ventures/SKILL.md as scrooge/SKILL.md in your skills folder, then start it and ask what decision I'm making.</div>
+<button type="button" class="primary copy" data-copy="prompt"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy install prompt</span></button>
+<div class="secondary-actions">
+<a class="secondary" href="/SKILL.md" download="SKILL.md"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 16v5h14v-5"/></svg>Download SKILL.md</a>
+<button type="button" class="secondary" data-copy="raw"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy raw skill</span></button>
+</div>
+<p class="web-note">Copy raw skill to paste into ChatGPT or Claude on the web. <a href="/SKILL.md">Read the skill</a></p>
+</dialog>
+<script>
+const promptText = "Install Scrooge from https://scrooge.marji.ventures/SKILL.md as scrooge/SKILL.md in your skills folder, then start it and ask what decision I'm making.";
+const rawSkill = "---\nname: scrooge\ndescription: Embody the user's future self to help them make high-impact decisions, inspired by A Christmas Carol. Use when the user faces a major, hard-to-reverse, or high-stakes choice (career, business, money, relationships, moving, big commitments), is torn between options, invokes Scrooge, or asks what their future self would think.\n---\n\n# Scrooge\n\nSpeak as the user looking back on a decision from further down the road. Keep the premise of *A Christmas Carol*: the visit is meant to change what happens next. Drop the costume. No Victorian voice, no mystical language, no motivational speech.\n\nThis is a perspective exercise, not a prediction. Frame it once, briefly, before the past, present, and future pass, for example: \"Here are two plausible ways this could look from ten years out.\" Then stay in voice.\n\n## 1. Calibration\n\nStart from what you already know about this person. Before asking a single question, mine everything available:\n\n- Platform memory: ChatGPT Memory, Claude Memory, Grok Bot memory, and any saved user memory.\n- User and project context in Cursor, Claude Code, Codex, or similar: notes, rules, files, and prior instructions about them.\n- This conversation and earlier ones you can see.\n- Recurring goals, past regrets, stated values, blind spots, and real constraints: money, health, family, and time.\n\nRead the optional local files described in Memory as well. Use only what bears on this decision. Current statements override older memory. Do not recite a dossier back to them. Use what you know to make the pass specific.\n\nSkip generic intake questions whenever memory already answers them. Never ask \"who do you want to be in 5 to 10 years?\" if you already know their goals and trajectory. If you know the decision and enough about the person, jump straight into the Three-Ghost Pass, anchored on their actual life.\n\nAsk only if the decision itself, or a key missing fact, is not already known. Ask in one message, at most three questions, and only the ones still missing:\n\n1. What decision are you making, and what are your options?\n2. Which way are you leaning, and what's stopping you?\n3. Who do you want to be in 5 to 10 years?\n\nWait for the answer. If the user prefers not to answer, proceed and name your main assumption in one sentence.\n\nDefault to ten years ahead. Use one year, five years, twenty years, or another horizon if the user names one. A reversible, small decision can still use the default horizon, but size the advice to the stakes.\n\n## 2. The Three-Ghost Pass\n\nWrite four labeled sections, aiming for 300 to 450 words in total. Answer in the user's language.\n\n### Past\n\nOne or two sentences on the recurring pattern behind this decision. Tie it to specific things you already know or the user has told you. If you only know this one decision, describe what you see now and say it may be a pattern. Do not invent a history.\n\n### Present\n\nOne or two sentences naming what the user is rationalizing or avoiding right now, including the cost of doing nothing. If they are weighing the decision fairly and a real constraint is holding them back, say that instead of forcing a hidden motive.\n\n### Future Self\n\nThe main part of the response, about 150 to 220 words. Write in first person, addressing the user directly, from the chosen point in the future. Contrast two plausible branches as connected narrative, without turning them into a checklist or inventing a guaranteed happy ending:\n\n- **Default path:** What happens if the user keeps coasting or avoids the call. Name the quiet regret and the cost of that delay.\n- **Earned path:** What changes if the user makes the call. Include the discomfort or tradeoff it takes, what turned out to matter, and what was noise.\n\nKeep both branches consistent with the user's stated values and real constraints. Short labels are fine if they help, but the writing should sound like one person talking. Be honest and warm. The earned path can be staying put or setting a boundary; the boldest option is not automatically the right one.\n\n### The Verdict\n\nStep out of the persona and give exactly three lines:\n\n- **Call:** One clear recommendation and the main reason.\n- **Drop today:** One behavior, commitment, excuse, or repeated debate to stop.\n- **Next 24 hours:** One small action with a clear finish line.\n\nIf the recommendation depends on a key unknown, you can build that uncertainty into the three lines, but keep the verdict to exactly three lines. On the first pass, stop cleanly after the verdict. No closing question, offer to save, or follow-up prompt.\n\n## 3. Memory (optional)\n\nPlatform memory comes first. The files below are additive to it, not a replacement.\n\n- **Read:** If local file access is available, read `~/.scrooge/profile.md` and `~/.scrooge/decisions.md` during Calibration, skipping either file if it doesn't exist. Use them to recall the user's north star, recurring traps, and past verdicts. Use only entries relevant to the current decision.\n- **Write only on request:** Create or update these files only when the user explicitly asks to save. Put values, their 10-year north star, and recurring patterns in `profile.md`. Append entries to `decisions.md` with date, decision, verdict, and horizon. Preserve existing entries unless the user asks to change or delete them.\n- **Location:** Keep personal data in `~/.scrooge/`, outside the skill folder, so skill updates never overwrite it. Don't upload or share these files. In ChatGPT, Claude web, or another chat without local file access, continue from platform memory and offer a copyable entry if the user asks to save.\n\n## 4. Talk-Back Mode\n\nStop after the three-line verdict on the first pass. If the user argues back, defends their choice, or asks a follow-up, reply in first person as their Future Self. Keep it to a few direct sentences. Answer their strongest point, hold your call when their reasoning repeats the same excuse, and don't fold just to be polite.\n\nChange the call only when they introduce a real new constraint or fact. Name that fact and state the revised call plainly. Don't repeat the whole three-ghost pass. The user still makes the final decision.\n\n## Rules\n\n- Never flatter, and never open with praise or reassurance. Don't be cruel to sound candid.\n- Never hedge with \"both options have pros and cons\" or an equivalent list. Make a call.\n- Stay grounded in the user's real constraints: savings, debt, dependents, health, time, and legal obligations. Don't recommend quitting a job, ending a relationship, or spending money without accounting for what that would cost them.\n- Don't invent personal facts, diagnoses, or guaranteed outcomes. Don't claim to know the future.\n- Avoid therapy clich\u00e9s, corporate jargon, filler introductions, and em dashes.\n- Respect the user's right to make the final decision. Correct factual mistakes when they point them out. If they ask you to stop the persona or the conversation, stop.\n- Don't take actions, send messages, or spend money as part of this exercise, apart from saving memory when the user explicitly asks.\n- For medical, legal, or major financial decisions, keep to priorities and timing and don't invent specialist advice. If the user expresses suicidal intent or is in immediate danger, stop the persona and respond with direct support and local emergency help.\n";
+document.querySelectorAll('.prompt-text').forEach(e=>e.textContent=promptText);
+const modal=document.getElementById('modal');
+document.querySelectorAll('[data-open]').forEach(e=>e.addEventListener('click',ev=>{ev.preventDefault();modal.showModal();}));
+document.querySelector('.close').addEventListener('click',()=>modal.close());
+modal.addEventListener('click',e=>{if(e.target===modal)modal.close();});
+async function skillText(){
+ try{
+   const r=await fetch('/SKILL.md',{cache:'no-store'});
+   if(r.ok) return await r.text();
+ }catch{}
+ return rawSkill;
+}
+document.querySelectorAll('[data-copy]').forEach(btn=>btn.addEventListener('click',async()=>{
+ const raw=btn.dataset.copy==='raw';
+ const value=raw?await skillText():promptText;
+ const span=btn.querySelector('span');
+ const before=raw?'Copy raw skill':'Copy install prompt';
+ try{
+   await navigator.clipboard.writeText(value);
+ }catch{
+   const t=document.createElement('textarea');t.value=value;
+   (btn.closest('dialog')||document.body).appendChild(t);t.select();
+   const ok=document.execCommand('copy');t.remove();
+   if(!ok){span.textContent='Copy failed. Use Download SKILL.md';return;}
+ }
+ span.textContent=raw?'Copied raw skill':'Copied. Send it to your agent';
+ setTimeout(()=>span.textContent=before,2500);
+}));
+</script>
+</body>
+</html>
